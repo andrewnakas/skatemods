@@ -38,9 +38,11 @@ const schema = {
 
     <h2>How to install</h2>
     <ol class="install">
+      {cat.install ? cat.install.map((step) => <li set:html={step} />) : <>
       <li>Set up ReSkate with your own copy of skate. on Steam: <a href="/guides/play-skate-with-reskate/">download and install ReSkate</a>.</li>
       <li>Open <code>ReSkateLauncher.exe</code> → <strong>MODS</strong>, search for the mod and click install. Or drag the mod’s <code>.zip</code> onto the launcher window.</li>
       <li>Press <strong>PLAY</strong>. The launcher merges your mods before the game starts and names any it couldn’t load.</li>
+      </>}
     </ol>
     <div class="callout note">
       <p>To join a server running a custom map, install the same map mod and run the same ReSkate version as the server. <strong>Only install mods you trust:</strong> scripts can run code. skatemods doesn’t host or review these mods. They come straight from <a href="https://thunderstore.io/c/reskate/">Thunderstore</a>. Stuck? See <a href="/faq/reskate-not-working/">ReSkate isn’t working</a>.</p>
