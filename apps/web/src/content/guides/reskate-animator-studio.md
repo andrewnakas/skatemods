@@ -1,5 +1,5 @@
 ---
-title: "ReSkate Animator Studio: install, custom tricks, packs"
+title: "ReSkate Animator Studio: install, tricks and packs"
 description: ReSkate Animator Studio lets you edit skate.'s trick animations in game with F8. How to install it, make your first custom trick, and add trick packs from the market.
 game: skate-2025
 level: intermediate
