@@ -10,6 +10,8 @@ export interface ModCategory {
   short: string; // link label
   description: string;
   lede: string;
+  /** Install steps for this kind of mod, as HTML list items; the generic launcher steps otherwise. */
+  install?: string[];
 }
 
 export const modCategories: ModCategory[] = [
@@ -17,7 +19,8 @@ export const modCategories: ModCategory[] = [
     slug: 'maps',
     categories: ['Maps'],
     untagged: (m) =>
-      !m.categories.some((c) => ['Cosmetics', 'Audio', 'Skateboards', 'Emotes', 'Camera Mods', 'Libraries'].includes(c)) &&
+      !m.categories.some((c) => ['Cosmetics', 'Audio', 'Skateboards', 'Emotes', 'Camera Mods', 'Libraries', 'Animation Packs'].includes(c)) &&
+      !/animator studio/i.test(`${m.name} ${m.description}`) &&
       /\b(map|skatepark|park|plaza|streets|level)\b/i.test(`${m.name} ${m.description}`) &&
       !/teleport|minimap|hud|overview|marker|radio|playlist|deck/i.test(`${m.name} ${m.description}`),
     title: 'ReSkate custom maps',
@@ -48,6 +51,20 @@ export const modCategories: ModCategory[] = [
     short: 'Music',
     description: 'Soundtrack and audio mods for skate. (Skate 4) on ReSkate, including the Skate 3 soundtrack as a radio station, most downloaded first.',
     lede: 'Soundtracks and other audio mods for skate. through ReSkate, most downloaded first. Song mods show up in the game’s music screen next to the licensed stations, with their own playlists.',
+  },
+  {
+    slug: 'animations',
+    categories: ['Animation Packs'],
+    untagged: (m) => /animator studio/i.test(`${m.name} ${m.description}`),
+    title: 'ReSkate Animator Studio packs',
+    short: 'Trick packs',
+    description: 'Custom trick animation packs for ReSkate Animator Studio in skate. (Skate 4), most downloaded first: flip tricks, nollies, grind loops and full style packs.',
+    lede: 'Custom trick animations for skate. made in ReSkate Animator Studio, most downloaded first: new flip tricks, nollies, grind loops and whole style packs. They need Animator Studio, a modified ReSkate build, to play.',
+    install: [
+      'Set up ReSkate with your own copy of skate. on Steam, then add Animator Studio: <a href="/guides/reskate-animator-studio/">install ReSkate Animator Studio</a>.',
+      'In game, press <strong>F8</strong> to open the studio, go to <strong>MARKET</strong>, find the pack and install it.',
+      'In <strong>LIBRARY &gt; PLAYLISTS</strong>, add the pack to a playlist and choose <strong>SET AS DEFAULT</strong>. Saving or installing alone does not change your tricks.',
+    ],
   },
   {
     slug: 'modpacks',

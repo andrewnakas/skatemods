@@ -28,7 +28,7 @@ const searchName = mod.name;
 const meta = modMeta[mod.fullName];
 const description = meta?.description ?? `${mod.description.trim().replace(/\s+/g, ' ').slice(0, 150)}${mod.description.length > 150 ? '…' : ''} A ReSkate mod for skate. by ${mod.owner}. How to install it, what's in it, and the download.`.trim();
 ---
-<Base title={meta?.title ?? `${mod.name}: ReSkate mod for skate. by ${mod.owner}`} description={description} noindex={!indexable(mod) && !html && !note} image={mod.icon} card="small" schema={{
+<Base title={meta?.title ?? (category?.slug === 'animations' ? `${mod.name}: Animator Studio trick pack by ${mod.owner}` : `${mod.name}: ReSkate mod for skate. by ${mod.owner}`)} description={description} noindex={!indexable(mod) && !html && !note} image={mod.icon} card="small" schema={{
   '@type': 'SoftwareApplication', name: mod.name, applicationCategory: 'GameApplication', operatingSystem: 'Windows',
   softwareVersion: mod.version, datePublished: mod.created, dateModified: mod.updated, downloadUrl: mod.downloadUrl,
   image: mod.icon, author: { '@type': 'Person', name: mod.owner }, description: mod.description, url: `https://skatemods.com${mod.path}`,
@@ -63,6 +63,9 @@ const description = meta?.description ?? `${mod.description.trim().replace(/\s+/
       <section class="prose" id="install">
         <h2>Install {mod.name}</h2>
         <p>You need <a href="/guides/play-skate-with-reskate/">ReSkate</a> and your own copy of <a href="https://store.steampowered.com/app/3354750/">skate. on Steam</a>.</p>
+        {category?.slug === 'animations' && (
+          <p><strong>This is a trick pack for ReSkate Animator Studio.</strong> It only plays once Animator Studio is installed: see <a href="/guides/reskate-animator-studio/">how to install Animator Studio</a>. Then press <strong>F8</strong>, install the pack from <strong>MARKET</strong>, add it to a playlist in <strong>LIBRARY &gt; PLAYLISTS</strong> and choose <strong>SET AS DEFAULT</strong>. More packs: <a href="/reskate/animations/">Animator Studio trick packs</a>.</p>
+        )}
         <ol>
           <li>Open <code>ReSkateLauncher.exe</code> and go to <strong>MODS</strong>.</li>
           <li>Search for <strong>{searchName}</strong> and click install. The launcher also installs anything it depends on.</li>
