@@ -1,5 +1,5 @@
 ---
-question: "Recomp vs emulator: what's the difference, and which is faster?"
+question: "Recomp vs emulator: differences and which is faster"
 answer: An emulator imitates the console's hardware while the game runs. A static recompilation translates the game's code into a native program ahead of time. skate3recomp is a recompilation, so it runs like a PC game, but it still needs your own copy of Skate 3.
 description: "An emulator imitates the console as the game runs; a recomp turns the game into native code first. Speed, mods and platforms compared, with Skate 3."
 category: basics

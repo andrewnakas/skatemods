@@ -56,7 +56,7 @@ export const modCategories: ModCategory[] = [
     slug: 'animations',
     categories: ['Animation Packs'],
     untagged: (m) => /animator studio/i.test(`${m.name} ${m.description}`),
-    title: 'ReSkate Animator Studio trick packs',
+    title: 'ReSkate Animator Studio packs',
     short: 'Trick packs',
     description: 'Custom trick animation packs for ReSkate Animator Studio in skate. (Skate 4), most downloaded first: flip tricks, nollies, grind loops and full style packs.',
     lede: 'Custom trick animations for skate. made in ReSkate Animator Studio, most downloaded first: new flip tricks, nollies, grind loops and whole style packs. They need Animator Studio, a modified ReSkate build, to play.',
